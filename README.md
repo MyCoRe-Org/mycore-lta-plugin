@@ -59,6 +59,12 @@ All defaults are documented in [`mycore.properties`](src/main/resources/config/m
 which also contains a complete, commented example for the TIB. A service is configured below
 `MCR.LTA.Service.{id}`, the cronjobs below `MCR.Cronjob.Jobs.{id}`.
 
+With MyCoRe 2025.06, the class names of a service and of all its nested instances are configured without the
+`.Class` suffix (e.g. `MCR.LTA.Service.TIB=org.mycore.lta.MCRLTAService` and
+`MCR.LTA.Service.TIB.Selector=org.mycore.lta.selector.MCRLTASolrSelector`). A service configured with
+`MCR.LTA.Service.TIB.Class` fails with `Configuration property MCR.LTA.Service.TIB is not set.`
+Since MyCoRe 2026.06 (MCR-3670) the `.Class` suffix is required instead.
+
 | Property                                 | Default              | Description                                                |
 |------------------------------------------|----------------------|------------------------------------------------------------|
 | `MCR.LTA.Default.Reason`                 | `Initial submission` | Reason of a submission without explicit reason             |
@@ -72,7 +78,7 @@ which also contains a complete, commented example for the TIB. A service is conf
 The selector selects candidates without any restriction by date:
 
 ```properties
-MCR.LTA.Service.TIB.Selector.Class=org.mycore.lta.selector.MCRLTASolrSelector
+MCR.LTA.Service.TIB.Selector=org.mycore.lta.selector.MCRLTASolrSelector
 MCR.LTA.Service.TIB.Selector.Query=state:published AND -lta.TIB.state:*
 ```
 
